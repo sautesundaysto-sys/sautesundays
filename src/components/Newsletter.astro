@@ -1,10 +1,7 @@
 ---
-const { compact = false, embed = false } = Astro.props;
+import SenderForm from "./SenderForm.astro";
 
-// Fixed height on purpose: Tally's dynamicHeight resize lands after first paint
-// and shifts the page under the reader on mobile. The two heights below are
-// both fixed. The taller one only covers the narrow layout where fields stack.
-const tallySrc = "https://tally.so/embed/LZgLKl?alignLeft=1&transparentBackground=1";
+const { compact = false, embed = false } = Astro.props;
 ---
 
 {
@@ -28,17 +25,7 @@ const tallySrc = "https://tally.so/embed/LZgLKl?alignLeft=1&transparentBackgroun
         </p>
         {embed ? (
           <div class="mt-8 rounded-lg bg-[#f2eeeb] p-6 dark:bg-[#f2eeeb]">
-            <iframe
-              src={tallySrc}
-              loading="lazy"
-              width="100%"
-              height="500"
-              class="block h-[560px] w-full sm:h-[500px]"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-              title="Join the Sauté Sundays Community"
-            />
+            <SenderForm />
           </div>
         ) : (
           <div class="mt-6">

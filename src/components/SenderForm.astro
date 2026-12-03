@@ -1,0 +1,27 @@
+---
+// The newsletter signup, hosted by Sender. One component so the account and
+// form ids live in one place; /contact and the homepage both render this.
+const SENDER_ACCOUNT = "42a0df5d112744";
+const SENDER_FORM = "d22b6c721f6e278a7Jn";
+---
+
+<div class="sender-form-field min-h-[280px] text-left" data-sender-form-id={SENDER_FORM}></div>
+
+<script is:inline define:vars={{ SENDER_ACCOUNT }}>
+  (function (s, e, n, d, er) {
+    if (s[er]) return;
+    s["Sender"] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments);
+    }, s[er].l = 1 * new Date();
+    s[er].on = function (event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n), m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m);
+    s[er](SENDER_ACCOUNT);
+  })(window, document, "script", "https://cdn.sender.net/accounts_resources/universal.js", "sender");
+</script>

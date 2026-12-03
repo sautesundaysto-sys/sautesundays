@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Icon from "../components/Icon.astro";
+import SenderForm from "../components/SenderForm.astro";
 import { SITE } from "../lib/blog-data.js";
 import { CONTACT } from "../config/theme.config.ts";
 ---
@@ -23,16 +24,7 @@ import { CONTACT } from "../config/theme.config.ts";
     </header>
 
 <div class="rounded-lg bg-[#f2eeeb] p-6 dark:bg-[#f2eeeb]">
-      <iframe
-        data-tally-src="https://tally.so/embed/LZgLKl?alignLeft=1&dynamicHeight=1&transparentBackground=1"
-        loading="lazy"
-        width="100%"
-        height="429"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="Join the Sauté Sundays Community"
-      ></iframe>
+      <SenderForm />
     </div>
 
     <div class="mt-16 border-t border-border pt-10">
@@ -70,4 +62,3 @@ import { CONTACT } from "../config/theme.config.ts";
   </div>
 </BaseLayout>
 
-<script async src="https://tally.so/widgets/embed.js"></script>
